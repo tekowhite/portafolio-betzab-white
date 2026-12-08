@@ -92,12 +92,12 @@ INSERT OR IGNORE INTO photos (slug, title, category, caption, thumb_path, full_p
     1800, 1200, 0, 5, 1
   ),
   (
-    'choroy-bajo-la-lluvia',
-    'Choroy bajo la lluvia',
+    'cachana-bajo-la-lluvia',
+    'Cachaña bajo la lluvia',
     'Aves y Fauna',
-    'Choroy silvestre alimentándose entre ramas húmedas durante jornada lluviosa.',
-    '/assets/photos/thumb/choroy-bajo-la-lluvia.webp',
-    '/assets/photos/full/choroy-bajo-la-lluvia.webp',
+    'Cachaña silvestre alimentándose entre ramas húmedas durante jornada lluviosa.',
+    '/assets/photos/thumb/cachana-bajo-la-lluvia.webp',
+    '/assets/photos/full/cachana-bajo-la-lluvia.webp',
     1200, 1800, 0, 6, 1
   ),
   (
@@ -137,12 +137,12 @@ INSERT OR IGNORE INTO photos (slug, title, category, caption, thumb_path, full_p
     1199, 1800, 0, 10, 1
   ),
   (
-    'choroy-entre-hojas',
-    'Choroy entre el follaje',
+    'cachana-entre-hojas',
+    'Cachaña entre el follaje',
     'Aves y Fauna',
-    'Retrato lateral entre hojas nativas con tono sereno de bosque.',
-    '/assets/photos/thumb/choroy-entre-hojas.webp',
-    '/assets/photos/full/choroy-entre-hojas.webp',
+    'Retrato lateral de cachaña entre hojas nativas con tono sereno de bosque austral.',
+    '/assets/photos/thumb/cachana-entre-hojas.webp',
+    '/assets/photos/full/cachana-entre-hojas.webp',
     1800, 1200, 0, 11, 1
   ),
   (

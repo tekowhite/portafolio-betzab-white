@@ -1,11 +1,16 @@
 const state = {
   settings: {},
   photos: [],
+  naturalPhotos: [],
+  nightPhotos: [],
   services: [],
   activeCategory: 'Todas',
-  filteredPhotos: [],
+  lightboxList: [],
   lightboxIndex: -1,
 };
+
+const NIGHT_CATEGORIES = new Set(['Danza y Escenario', 'Escena Nocturna', 'Eventos']);
+const FRAME_TAGS = ['FRAME 01A · ISO 1600', 'FRAME 02A · 35MM', 'FRAME 03C · GALA', 'FRAME 04B · SODIO'];
 
 const el = (id) => document.getElementById(id);
 
@@ -26,6 +31,10 @@ function normalizeIgUrl(settings) {
   return `https://www.instagram.com/${encodeURIComponent(handle)}/`;
 }
 
+function isNightPhoto(photo) {
+  return NIGHT_CATEGORIES.has(photo.category);
+}
+
 function applySettings(settings) {
   state.settings = settings;
   const brand = settings.brand_name || 'Bechi Fotografía';
@@ -33,11 +42,11 @@ function applySettings(settings) {
   const igUrl = normalizeIgUrl(settings);
   const status = settings.availability_status || 'esporadica';
 
-  document.title = `${brand} · Portafolio y Consultas`;
+  document.title = `${brand} · Calbuco & Valdivia`;
 
   const brandShort = brand.replace(/\s+Fotograf[íi]a$/i, '') || brand;
   el('brandName').textContent = brandShort;
-  el('heroLocation').textContent = settings.location || 'Chile';
+  el('heroLocation').textContent = settings.location || 'Calbuco y Valdivia · Región de Los Lagos';
   if (settings.bio) el('heroBio').textContent = settings.bio;
   if (settings.availability_note) {
     el('heroAvailabilityNote').textContent = settings.availability_note;
@@ -61,8 +70,10 @@ function applySettings(settings) {
   el('cardStatusDot').className = dotClasses.join(' ');
   el('availabilityPill').className = pillClasses.join(' ');
 
+  el('headerIgLabel').textContent = `@${handle}`;
   el('igBannerHandle').textContent = `@${handle}`;
   el('contactIgHandle').textContent = `@${handle}`;
+  el('heroIgBtn').textContent = `Seguir en Instagram @${handle}`;
 
   for (const id of ['headerIgBtn', 'heroIgBtn', 'igBannerBtn', 'contactIgCard', 'formIgFallback', 'footerIgLink']) {
     const anchor = el(id);
@@ -107,15 +118,17 @@ function applySettings(settings) {
     }
   }
 
-  el('footerCopy').textContent = `© ${new Date().getFullYear()} ${brand} · Imágenes en formato WebP · Cloudflare Pages & D1`;
+  el('footerCopy').textContent = `© ${new Date().getFullYear()} ${brand} · Calbuco & Valdivia, Chile · WebP & Cloudflare D1`;
 }
 
 function renderFilterBar() {
-  const categories = ['Todas', ...new Set(state.photos.map((p) => p.category))];
+  const categories = ['Todas', ...new Set(state.naturalPhotos.map((p) => p.category))];
   const bar = el('filterBar');
   bar.innerHTML = categories
     .map((cat) => {
-      const count = cat === 'Todas' ? state.photos.length : state.photos.filter((p) => p.category === cat).length;
+      const count = cat === 'Todas'
+        ? state.naturalPhotos.length
+        : state.naturalPhotos.filter((p) => p.category === cat).length;
       const active = cat === state.activeCategory ? 'is-active' : '';
       return `<button class="filter-pill ${active}" type="button" data-category="${escapeHtml(cat)}">${escapeHtml(cat)} (${count})</button>`;
     })
@@ -125,19 +138,19 @@ function renderFilterBar() {
     btn.addEventListener('click', () => {
       state.activeCategory = btn.dataset.category;
       renderFilterBar();
-      renderGallery();
+      renderNaturalGallery();
     });
   });
 }
 
-function renderGallery() {
-  state.filteredPhotos =
+function renderNaturalGallery() {
+  const list =
     state.activeCategory === 'Todas'
-      ? state.photos
-      : state.photos.filter((p) => p.category === state.activeCategory);
+      ? state.naturalPhotos
+      : state.naturalPhotos.filter((p) => p.category === state.activeCategory);
 
-  const grid = el('galleryGrid');
-  grid.innerHTML = state.filteredPhotos
+  const grid = el('naturalGalleryGrid');
+  grid.innerHTML = list
     .map(
       (photo, idx) => `
       <figure class="photo-card">
@@ -163,7 +176,39 @@ function renderGallery() {
     .join('');
 
   grid.querySelectorAll('.photo-card__btn').forEach((btn) => {
-    btn.addEventListener('click', () => openLightbox(Number(btn.dataset.index)));
+    btn.addEventListener('click', () => openLightbox(list, Number(btn.dataset.index)));
+  });
+}
+
+function renderNightGallery() {
+  const grid = el('nightGalleryGrid');
+  grid.innerHTML = state.nightPhotos
+    .map(
+      (photo, idx) => `
+      <figure class="night-card">
+        <button class="photo-card__btn" type="button" data-index="${idx}" aria-label="Ampliar ${escapeHtml(photo.title)}">
+          <div class="night-card__media">
+            <img
+              src="${escapeHtml(photo.thumb_path)}"
+              alt="${escapeHtml(photo.title)} — ${escapeHtml(photo.caption)}"
+              width="${Number(photo.width)}"
+              height="${Number(photo.height)}"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <figcaption class="night-card__meta">
+            <h3 class="night-card__title">${escapeHtml(photo.title)}</h3>
+            <span class="night-card__frame">${escapeHtml(FRAME_TAGS[idx % FRAME_TAGS.length])}</span>
+          </figcaption>
+        </button>
+      </figure>
+    `
+    )
+    .join('');
+
+  grid.querySelectorAll('.photo-card__btn').forEach((btn) => {
+    btn.addEventListener('click', () => openLightbox(state.nightPhotos, Number(btn.dataset.index)));
   });
 }
 
@@ -174,10 +219,10 @@ function renderServices(services) {
 
   grid.innerHTML = services
     .map(
-      (srv) => `
+      (srv, idx) => `
       <article class="service-card">
         <div>
-          <div class="service-card__sub">${escapeHtml(srv.subtitle)}</div>
+          <div class="service-card__sub">Servicio 0${idx + 1} · ${escapeHtml(srv.subtitle)}</div>
           <h3 class="service-card__title">${escapeHtml(srv.title)}</h3>
           <p class="service-card__desc">${escapeHtml(srv.description)}</p>
           <p class="service-card__deliv">${escapeHtml(srv.deliverables)}</p>
@@ -208,10 +253,11 @@ function renderServices(services) {
   });
 }
 
-function openLightbox(index) {
-  if (index < 0 || index >= state.filteredPhotos.length) return;
+function openLightbox(list, index) {
+  if (!list || index < 0 || index >= list.length) return;
+  state.lightboxList = list;
   state.lightboxIndex = index;
-  const photo = state.filteredPhotos[index];
+  const photo = list[index];
   el('lbImg').src = photo.full_path;
   el('lbImg').alt = `${photo.title} — ${photo.caption}`;
   el('lbTitle').textContent = photo.title;
@@ -227,20 +273,17 @@ function closeLightbox() {
 }
 
 function stepLightbox(delta) {
-  if (state.filteredPhotos.length === 0) return;
-  const next = (state.lightboxIndex + delta + state.filteredPhotos.length) % state.filteredPhotos.length;
-  openLightbox(next);
+  if (state.lightboxList.length === 0) return;
+  const next = (state.lightboxIndex + delta + state.lightboxList.length) % state.lightboxList.length;
+  openLightbox(state.lightboxList, next);
 }
 
 function setupHeroFrames() {
   document.querySelectorAll('#heroFrames [data-photo-slug]').forEach((frame) => {
     frame.addEventListener('click', () => {
       const slug = frame.dataset.photoSlug;
-      state.activeCategory = 'Todas';
-      renderFilterBar();
-      renderGallery();
-      const idx = state.filteredPhotos.findIndex((p) => p.slug === slug);
-      if (idx >= 0) openLightbox(idx);
+      const idx = state.photos.findIndex((p) => p.slug === slug);
+      if (idx >= 0) openLightbox(state.photos, idx);
     });
   });
 }
@@ -250,7 +293,7 @@ function setupLightboxEvents() {
   el('lbPrev').addEventListener('click', () => stepLightbox(-1));
   el('lbNext').addEventListener('click', () => stepLightbox(1));
   el('lbConsultBtn').addEventListener('click', () => {
-    const photo = state.filteredPhotos[state.lightboxIndex];
+    const photo = state.lightboxList[state.lightboxIndex];
     if (photo) {
       el('message').value = `Hola Bechi, me gustó la fotografía "${photo.title}" (${photo.category}) y quisiera consultar tu disponibilidad para un trabajo similar.`;
     }
@@ -352,7 +395,7 @@ function setupContactForm() {
       `;
     } finally {
       submitBtn.disabled = false;
-      submitBtn.textContent = 'Enviar consulta de disponibilidad';
+      submitBtn.textContent = 'Enviar consulta previa';
     }
   });
 }
@@ -381,8 +424,12 @@ async function init() {
 
   applySettings(data.settings || {});
   state.photos = data.photos || [];
+  state.naturalPhotos = state.photos.filter((p) => !isNightPhoto(p));
+  state.nightPhotos = state.photos.filter((p) => isNightPhoto(p));
+
   renderFilterBar();
-  renderGallery();
+  renderNaturalGallery();
+  renderNightGallery();
   renderServices(data.services || []);
 }
 

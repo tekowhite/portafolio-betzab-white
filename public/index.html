@@ -3,22 +3,22 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Bechi Fotografía · Portafolio y Consultas</title>
+    <title>Bechi Fotografía · Calbuco &amp; Valdivia</title>
     <meta
       name="description"
-      content="Portafolio profesional de fotografía de naturaleza, fauna, macro y artes escénicas. Servicios sujetos a disponibilidad esporádica con consulta previa obligatoria."
+      content="Portafolio de autor entre Calbuco y Valdivia (Región de Los Lagos): fauna silvestre austral, macrofotografía y artes escénicas nocturnas. Servicios sujetos a disponibilidad esporádica con consulta previa obligatoria."
     />
-    <meta property="og:title" content="Bechi Fotografía · Portafolio" />
+    <meta property="og:title" content="Bechi Fotografía · Portafolio Austral & Escena" />
     <meta
       property="og:description"
-      content="Muestras de fotografía de fauna, macro y escenarios. Consulta disponibilidad obligatoriamente antes de contratar."
+      content="Fauna de Los Lagos, macro y danza en penumbra. Consulta disponibilidad obligatoriamente antes de contratar."
     />
     <meta property="og:image" content="/assets/photos/thumb/martin-pescador.webp" />
     <link rel="icon" type="image/webp" href="/assets/photos/thumb/martin-pescador.webp" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/styles.css" />
@@ -26,8 +26,11 @@
   <body>
     <div class="top-notice" role="status">
       <div class="container top-notice__inner">
-        <span id="topStatusDot" class="status-dot" aria-hidden="true"></span>
-        <span id="topStatusText">Agenda esporádica · Consulta previa obligatoria antes de contratar</span>
+        <div class="top-notice__left">
+          <span id="topStatusDot" class="status-dot" aria-hidden="true"></span>
+          <span id="topStatusText">Agenda esporádica · Contacto previo obligatorio antes de contratar</span>
+        </div>
+        <span class="top-notice__coords">41°46′S Calbuco · 39°48′S Valdivia</span>
       </div>
     </div>
 
@@ -39,9 +42,9 @@
         </a>
 
         <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
-          <a href="#portafolio">Portafolio</a>
+          <a href="#naturaleza">Naturaleza Austral</a>
+          <a href="#escena">Escena Nocturna</a>
           <a href="#servicios">Servicios</a>
-          <a href="#disponibilidad">Disponibilidad</a>
           <a href="#contacto">Contacto</a>
         </nav>
 
@@ -58,8 +61,9 @@
               <circle cx="12" cy="12" r="4"></circle>
               <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
             </svg>
-            <span>Instagram</span>
+            <span id="headerIgLabel">@photografy.bw</span>
           </a>
+          <a class="btn btn--primary btn--sm" href="#contacto">Consultar</a>
           <button
             class="nav-toggle"
             id="navToggle"
@@ -75,18 +79,23 @@
 
     <main id="inicio">
       <section class="hero">
+        <svg class="hero__topo" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,160 Q180,95 380,140 T780,115 T1200,152 L1200,220 L0,220 Z" fill="#1E4359" opacity="0.28"></path>
+          <path d="M0,185 Q240,135 510,170 T980,148 T1200,178 L1200,220 L0,220 Z" fill="#2E523E" opacity="0.32"></path>
+          <path d="M0,120 Q200,55 430,104 T880,72 T1200,116" fill="none" stroke="#1E4359" stroke-width="1.3"></path>
+          <path d="M0,142 Q260,82 540,126 T1010,95 T1200,138" fill="none" stroke="#2E523E" stroke-width="1"></path>
+        </svg>
+
         <div class="container hero__grid">
           <div>
             <div class="eyebrow">
-              <span>Portafolio Fotográfico</span>
-              <span>·</span>
               <span id="heroLocation">Calbuco y Valdivia · Región de Los Lagos</span>
             </div>
             <h1 class="hero__title">
-              Luz natural, <em>escena viva</em> y detalle en cada encuadre.
+              Entre la lluvia austral y la <em>luz nocturna</em> del escenario.
             </h1>
             <p class="hero__bio" id="heroBio">
-              Capturo instantes reales entre la fauna silvestre, el detalle macro y la expresión viva sobre el escenario. Trabajo proyectos fotográficos de forma esporádica según mi disponibilidad semanal.
+              Portafolio de autor entre los canales de Calbuco y los teatros de Valdivia. Aves silvestres bajo la bruma del Seno de Reloncaví, detalle macro del bosque templado y danza contemporánea en penumbra.
             </p>
 
             <div class="mandatory-callout">
@@ -96,30 +105,29 @@
                   <path d="M12 8v4"></path>
                   <circle cx="12" cy="16" r="0.8" fill="currentColor"></circle>
                 </svg>
-                <span>Contacto previo obligatorio</span>
+                <span>Disponibilidad esporádica · Contacto previo obligatorio</span>
               </p>
               <p id="heroAvailabilityNote">
-                Realizo servicios fotográficos de manera esporádica cuando tengo disponibilidad de tiempo. Es obligatorio escribir antes para confirmar fecha y viabilidad antes de contratar.
+                No se realizan reservas directas ni agendamientos automáticos. Todo encargo o cobertura requiere contacto previo obligatorio para evaluar fecha, horario y locación.
               </p>
             </div>
 
             <div class="hero__ctas">
               <a class="btn btn--primary" href="#contacto">Consultar disponibilidad</a>
-              <a class="btn btn--outline" href="#portafolio">Ver muestras</a>
               <a
                 id="heroIgBtn"
-                class="btn btn--accent"
+                class="btn btn--outline"
                 href="https://www.instagram.com/photografy.bw/"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Ir a Instagram
+                Seguir en Instagram @photografy.bw
               </a>
             </div>
           </div>
 
           <div class="hero-frames" id="heroFrames">
-            <figure class="art-frame art-frame--offset" data-photo-slug="martin-pescador">
+            <figure class="art-frame" data-photo-slug="martin-pescador">
               <img
                 src="/assets/photos/thumb/martin-pescador.webp"
                 alt="Martín pescador posado en rama con líquenes"
@@ -128,56 +136,76 @@
                 fetchpriority="high"
               />
               <figcaption class="art-frame__cap">
-                <strong>Martín pescador</strong>
-                <span>Fauna</span>
+                <strong>01 · Martín pescador</strong>
+                <span>41°46′S · Calbuco</span>
               </figcaption>
             </figure>
 
-            <figure class="art-frame" data-photo-slug="bailarina-luz-esmeralda">
+            <figure class="art-frame art-frame--night" data-photo-slug="bailarina-luz-esmeralda">
               <img
                 src="/assets/photos/thumb/bailarina-luz-esmeralda.webp"
-                alt="Bailarina iluminada con luz esmeralda en escenario"
+                alt="Bailarina iluminada con luz esmeralda en escenario nocturno"
                 width="533"
                 height="800"
                 fetchpriority="high"
               />
               <figcaption class="art-frame__cap">
-                <strong>Luz esmeralda</strong>
-                <span>Escenario</span>
+                <strong>02 · Luz esmeralda</strong>
+                <span>39°48′S · Escena</span>
               </figcaption>
             </figure>
           </div>
         </div>
       </section>
 
-      <section class="section" id="portafolio">
+      <!-- CAPÍTULO 01: MUNDO NATURAL (CALBUCO & VALDIVIA) -->
+      <section class="section section--mist" id="naturaleza">
         <div class="container">
           <div class="section-head">
             <div>
-              <div class="eyebrow">Muestras seleccionadas</div>
-              <h2 class="section-head__title">Portafolio en WebP</h2>
+              <div class="eyebrow">Capítulo 01 · Mundo Natural</div>
+              <h2 class="section-head__title">Fauna Austral &amp; Macro</h2>
               <p class="section-head__desc">
-                Selección curada de trabajos en fauna silvestre, fotografía macro y cobertura de danza sobre escenario. Haz clic en cualquier fotografía para verla en detalle.
+                Registros de campo entre humedales, bordes costeros del Seno de Reloncaví y selva valdiviana bajo lluvia persistente. Todas las muestras están optimizadas en formato WebP.
               </p>
             </div>
 
-            <div class="filter-bar" id="filterBar" role="tablist" aria-label="Filtrar fotografías por categoría">
+            <div class="filter-bar" id="filterBar" role="tablist" aria-label="Filtrar fotografías de naturaleza">
               <button class="filter-pill is-active" type="button" data-category="Todas">Todas</button>
             </div>
           </div>
 
-          <div class="gallery-masonry" id="galleryGrid" aria-live="polite"></div>
+          <div class="gallery-masonry" id="naturalGalleryGrid" aria-live="polite"></div>
         </div>
       </section>
 
-      <section class="section section--alt" id="servicios">
+      <!-- CAPÍTULO 02: MUNDO NOCTURNO & ESCENARIO (SUTIL NY '70s + CYBERPUNK) -->
+      <section class="section section--nocturna" id="escena">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Capítulo 02 · Mundo Nocturno &amp; Escenario</div>
+              <h2 class="section-head__title">Escena Nocturna &amp; Danza</h2>
+              <p class="section-head__desc">
+                Fotografía de artes escénicas en penumbra. Luz cálida de vapor de sodio, atmósfera de película 35mm y destellos esmeralda sobre tablas nocturnas del sur.
+              </p>
+            </div>
+            <div class="film-badge" aria-hidden="true">35MM · ESCENA · ISO 1600</div>
+          </div>
+
+          <div class="night-grid" id="nightGalleryGrid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- PROTOCOLO Y SERVICIOS -->
+      <section class="section section--surface" id="servicios">
         <div class="container">
           <div class="section-head" id="disponibilidad">
             <div>
-              <div class="eyebrow">Cómo trabajo</div>
-              <h2 class="section-head__title">Servicios y agenda esporádica</h2>
+              <div class="eyebrow">Protocolo de Trabajo</div>
+              <h2 class="section-head__title">Cómo funciona la contratación</h2>
               <p class="section-head__desc">
-                Cada proyecto se coordina de manera personalizada y depende de mi disponibilidad de tiempo libre. No existen reservas automáticas ni pagos previos sin conversación.
+                La agenda opera de forma esporádica según disponibilidad semanal y desplazamientos entre Calbuco, Valdivia y alrededores.
               </p>
             </div>
           </div>
@@ -186,17 +214,17 @@
             <article class="process-step">
               <div class="process-step__num">01</div>
               <h3>Contacto previo obligatorio</h3>
-              <p>Antes de contratar cualquier servicio, envíame un mensaje por el formulario o por Instagram indicando fecha tentativa, lugar e idea.</p>
+              <p>Envía tu consulta mediante el formulario inferior o por mensaje directo en Instagram detallando tipo de proyecto, fecha tentativa y ciudad.</p>
             </article>
             <article class="process-step">
               <div class="process-step__num">02</div>
-              <h3>Revisión de disponibilidad</h3>
-              <p>Trabajo en fotografía de forma esporádica cuando tengo tiempo disponible. Revisaré mi agenda y te responderé si puedo cubrir tu fecha.</p>
+              <h3>Revisión de disponibilidad esporádica</h3>
+              <p>Evalúo mi calendario disponible según semana, desplazamientos entre Calbuco y Valdivia y condiciones del lugar o evento.</p>
             </article>
             <article class="process-step">
               <div class="process-step__num">03</div>
               <h3>Acuerdo y confirmación</h3>
-              <p>Solo tras confirmar disponibilidad definimos horario, alcance de entrega en formato digital y valor final del servicio.</p>
+              <p>Una vez confirmada la viabilidad y fecha, formalizamos horario, alcance de entrega en formato digital y valor final del servicio.</p>
             </article>
           </div>
 
@@ -204,20 +232,21 @@
         </div>
       </section>
 
-      <section class="section">
+      <!-- BANNER INSTAGRAM -->
+      <section class="section section--mist">
         <div class="container">
           <div class="ig-banner">
             <div>
-              <div class="ig-banner__eyebrow">Conexión directa</div>
-              <h2 class="ig-banner__title">Seguimos en Instagram</h2>
+              <div class="ig-banner__eyebrow">Archivo vivo &amp; Bitácora</div>
+              <h2 class="ig-banner__title">Sigue las series recientes en <span id="igBannerHandle">@photografy.bw</span></h2>
               <p class="ig-banner__desc">
-                Publico nuevas capturas, salidas de naturaleza y coberturas recientes en <strong id="igBannerHandle">@photografy.bw</strong>. También puedes escribirme por mensaje directo para consultar disponibilidad rápidamente.
+                Publicaciones periódicas de salidas de campo en la Región de Los Lagos y registros de escenario nocturno. También puedes consultar fechas directamente por DM.
               </p>
             </div>
             <div>
               <a
                 id="igBannerBtn"
-                class="btn btn--ivory"
+                class="btn btn--sodium"
                 href="https://www.instagram.com/photografy.bw/"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -227,21 +256,22 @@
                   <circle cx="12" cy="12" r="4"></circle>
                   <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
                 </svg>
-                <span>Abrir Instagram</span>
+                <span>Ir a @photografy.bw ↗</span>
               </a>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="section section--alt" id="contacto">
+      <!-- FORMULARIO DE CONSULTA PREVIA -->
+      <section class="section section--surface" id="contacto">
         <div class="container">
           <div class="section-head">
             <div>
-              <div class="eyebrow">Consulta obligatoria</div>
-              <h2 class="section-head__title">Conversemos antes de contratar</h2>
+              <div class="eyebrow">Consulta Previa Obligatoria</div>
+              <h2 class="section-head__title">Solicitar disponibilidad</h2>
               <p class="section-head__desc">
-                Completa este formulario para consultar fechas o escríbeme directamente por Instagram. Tu solicitud queda registrada para revisión personal de disponibilidad.
+                Completa los datos para evaluar tu proyecto según la agenda esporádica vigente en Calbuco y Valdivia. Tu consulta se guarda directamente en Cloudflare D1.
               </p>
             </div>
           </div>
@@ -282,19 +312,19 @@
                 </div>
 
                 <div class="field">
-                  <label for="clientName">Tu nombre *</label>
+                  <label for="clientName">Nombre *</label>
                   <input
                     id="clientName"
                     name="client_name"
                     type="text"
                     required
                     maxlength="120"
-                    placeholder="Ej. Camila Rojas"
+                    placeholder="Tu nombre completo"
                   />
                 </div>
 
                 <div class="field">
-                  <label for="preferredChannel">¿Por dónde prefieres respuesta? *</label>
+                  <label for="preferredChannel">Medio de respuesta preferido *</label>
                   <select id="preferredChannel" name="preferred_channel" required>
                     <option value="instagram">Instagram (DM)</option>
                     <option value="email">Correo electrónico</option>
@@ -303,19 +333,19 @@
                 </div>
 
                 <div class="field">
-                  <label for="clientContact">Tu usuario de IG, correo o teléfono *</label>
+                  <label for="clientContact">Usuario IG / Correo / Teléfono *</label>
                   <input
                     id="clientContact"
                     name="client_contact"
                     type="text"
                     required
                     maxlength="160"
-                    placeholder="Ej. @camila.r o correo@ejemplo.com"
+                    placeholder="@usuario o correo@ejemplo.cl"
                   />
                 </div>
 
                 <div class="field">
-                  <label for="serviceType">Servicio de interés *</label>
+                  <label for="serviceType">Servicio *</label>
                   <select id="serviceType" name="service_type" required>
                     <option value="Danza, Teatro y Eventos en Vivo">Danza, Teatro y Eventos en Vivo</option>
                     <option value="Sesiones y Retratos en Exterior">Sesiones y Retratos en Exterior</option>
@@ -325,7 +355,7 @@
                 </div>
 
                 <div class="field">
-                  <label for="tentativeDate">Fecha o mes tentativo</label>
+                  <label for="tentativeDate">Fecha tentativa</label>
                   <input
                     id="tentativeDate"
                     name="tentative_date"
@@ -336,7 +366,7 @@
                 </div>
 
                 <div class="field">
-                  <label for="locationCity">Ciudad / Comuna</label>
+                  <label for="locationCity">Ciudad / Locación</label>
                   <input
                     id="locationCity"
                     name="location_city"
@@ -347,27 +377,27 @@
                 </div>
 
                 <div class="field field--full">
-                  <label for="message">Cuéntame qué necesitas *</label>
+                  <label for="message">Mensaje *</label>
                   <textarea
                     id="message"
                     name="message"
                     rows="4"
                     required
                     maxlength="2000"
-                    placeholder="Horario aproximado, duración, tipo de evento o sesión y cualquier detalle importante..."
+                    placeholder="Describe brevemente el proyecto, locación, horarios estimados y detalles importantes..."
                   ></textarea>
                 </div>
 
                 <label class="checkbox-rule">
                   <input id="ackPriorContact" name="acknowledged_prior_contact" type="checkbox" required />
                   <span>
-                    <strong>Entiendo la condición de contacto previo obligatorio:</strong> la disponibilidad es esporádica y este formulario es solo una consulta. Ningún servicio queda contratado ni reservado hasta recibir confirmación directa.
+                    <strong>Entiendo que la disponibilidad es esporádica y que este formulario es una consulta previa obligatoria:</strong> ningún servicio queda contratado ni reservado hasta recibir confirmación directa.
                   </span>
                 </label>
 
                 <div class="form-actions">
                   <button class="btn btn--primary" id="submitBtn" type="submit">
-                    Enviar consulta de disponibilidad
+                    Enviar consulta previa
                   </button>
                   <a
                     id="formIgFallback"
@@ -376,7 +406,7 @@
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Escribir directo por Instagram
+                    Escribir por Instagram ↗
                   </a>
                 </div>
 
@@ -390,10 +420,11 @@
 
     <footer class="site-footer">
       <div class="container site-footer__inner">
-        <span id="footerCopy">© 2026 Bechi Fotografía · Imágenes optimizadas en WebP · Alojado en Cloudflare</span>
+        <span id="footerCopy">© 2026 Bechi Fotografía · Calbuco &amp; Valdivia, Chile · WebP &amp; Cloudflare D1</span>
         <div class="site-footer__links">
-          <a href="#portafolio">Portafolio</a>
-          <a href="#contacto">Consultar disponibilidad</a>
+          <a href="#naturaleza">Naturaleza Austral</a>
+          <a href="#escena">Escena Nocturna</a>
+          <a href="#contacto">Consultar</a>
           <a
             id="footerIgLink"
             href="https://www.instagram.com/photografy.bw/"
@@ -402,7 +433,7 @@
           >
             Instagram
           </a>
-          <a href="/admin.html">Administración</a>
+          <a href="/admin.html">Admin</a>
         </div>
       </div>
     </footer>
@@ -420,7 +451,7 @@
             <h3 class="lightbox__title" id="lbTitle"></h3>
             <p class="lightbox__caption" id="lbCaption"></p>
           </div>
-          <a class="btn btn--ivory btn--sm" id="lbConsultBtn" href="#contacto">Consultar trabajo similar</a>
+          <a class="btn btn--sodium btn--sm" id="lbConsultBtn" href="#contacto">Consultar trabajo similar</a>
         </div>
       </div>
     </div>
