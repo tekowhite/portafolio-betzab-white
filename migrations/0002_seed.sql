@@ -10,38 +10,48 @@ INSERT OR IGNORE INTO site_settings (key, value) VALUES
   ('contact_email', ''),
   ('whatsapp_number', ''),
   ('availability_status', 'esporadica'),
-  ('availability_badge', 'Agenda esporádica · Consulta previa obligatoria'),
-  ('availability_note', 'Ofrezco servicios fotográficos de manera esporádica cuando cuento con disponibilidad de tiempo. Es obligatorio contactarme antes para consultar fechas, horarios y viabilidad antes de contratar cualquier servicio.');
+  ('availability_badge', 'Disponibilidad de acuerdo a contacto previo'),
+  ('availability_note', 'No se realizan reservas directas ni agendamientos automáticos. Todo encargo o cobertura requiere contacto previo para confirmar fecha, horario y locación según disponibilidad.');
 
 INSERT OR IGNORE INTO services (slug, title, subtitle, description, deliverables, prior_contact_note, sort_order, visible) VALUES
   (
     'danza-escenario',
-    'Danza, Teatro y Eventos en Vivo',
-    'Cobertura escénica con luz controlada',
+    'Cobertura de presentaciones escénicas',
+    'Danza, teatro y escenario',
     'Registro expresivo de galas, presentaciones folclóricas, ballet y espectáculos en vivo, respetando la atmósfera y el color de la iluminación escénica.',
-    'Galería digital curada en alta resolución y versión optimizada WebP · Edición de color y contraste',
-    'Requiere contacto previo obligatorio para confirmar fecha, lugar y autorización del recinto.',
+    'Galería digital curada en alta resolución · Edición de color y contraste',
+    'Disponibilidad de acuerdo a contacto previo para confirmar fecha, lugar y horarios.',
     1,
     1
   ),
   (
     'retratos-exterior',
-    'Sesiones y Retratos en Exterior',
-    'Luz natural y ritmo pausado',
-    'Sesiones individuales, de pareja o proyectos creativos en locaciones al aire libre, con dirección cercana y estética editorial natural.',
+    'Retratos en exterior con luz natural',
+    'Sesiones al aire libre',
+    'Sesiones individuales, de pareja o proyectos creativos en locaciones exteriores de Calbuco, Valdivia y alrededores, con dirección cercana y luz natural.',
     'Selección editada en formato digital · Entrega privada en línea',
-    'Sujeto a disponibilidad esporádica. Ninguna fecha queda reservada sin confirmación directa previa.',
+    'Disponibilidad de acuerdo a contacto previo. Ninguna fecha queda reservada sin confirmación directa.',
     2,
     1
   ),
   (
     'naturaleza-documental',
-    'Naturaleza, Fauna y Macro',
-    'Observación silenciosa y detalle',
-    'Fotografía documental de flora, fauna y proyectos editoriales o educativos vinculados a entorno natural, biodiversidad y conservación.',
-    'Licencia de uso editorial o digital según proyecto · Archivos optimizados y alta calidad',
-    'Cotización y viabilidad se evalúan únicamente tras conversación previa por formulario o Instagram.',
+    'Naturaleza, fauna y macro con luz natural',
+    'Entorno austral y detalle',
+    'Fotografía documental de flora, fauna silvestre y acercamiento macro para proyectos editoriales, educativos o de conservación.',
+    'Licencia de uso editorial o digital según proyecto · Archivos en alta calidad',
+    'Disponibilidad de acuerdo a contacto previo para evaluar locación y alcance.',
     3,
+    1
+  ),
+  (
+    'otros-proyectos',
+    'Otros servicios específicos',
+    'Proyectos a medida',
+    'Para otros servicios específicos consulte directamente y hablemos sobre su proyecto. Evaluamos ideas personalizadas según fecha, locación y formato de entrega.',
+    'Propuesta personalizada según objetivos del proyecto',
+    'Disponibilidad de acuerdo a contacto previo por formulario o Instagram.',
+    4,
     1
   );
 

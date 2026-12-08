@@ -118,7 +118,7 @@ function applySettings(settings) {
     }
   }
 
-  el('footerCopy').textContent = `© ${new Date().getFullYear()} ${brand} · Calbuco & Valdivia, Chile · WebP & Cloudflare D1`;
+  el('footerCopy').textContent = `© ${new Date().getFullYear()} ${brand} · Calbuco & Valdivia, Chile`;
 }
 
 function renderFilterBar() {
@@ -239,9 +239,9 @@ function renderServices(services) {
     .join('');
 
   if (services.length > 0) {
-    select.innerHTML =
-      services.map((s) => `<option value="${escapeHtml(s.title)}">${escapeHtml(s.title)}</option>`).join('') +
-      '<option value="Otro proyecto fotográfico">Otro proyecto fotográfico</option>';
+    select.innerHTML = services
+      .map((s) => `<option value="${escapeHtml(s.title)}">${escapeHtml(s.title)}</option>`)
+      .join('');
   }
 
   grid.querySelectorAll('[data-select-service]').forEach((btn) => {
@@ -389,7 +389,7 @@ function setupContactForm() {
       feedback.innerHTML = `
         <strong>No se pudo guardar automáticamente:</strong> ${escapeHtml(err.message)}
         <div style="margin-top:0.45rem;">
-          Si estás probando el sitio sin la base de datos D1 conectada, puedes escribir directamente por
+          Puedes escribir directamente por
           <a href="${escapeHtml(igUrl)}" target="_blank" rel="noopener noreferrer"><strong>Instagram</strong></a>.
         </div>
       `;

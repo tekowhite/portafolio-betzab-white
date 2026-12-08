@@ -9,36 +9,45 @@
     "contact_email": "",
     "whatsapp_number": "",
     "availability_status": "esporadica",
-    "availability_badge": "Agenda esporádica · Consulta previa obligatoria",
-    "availability_note": "Ofrezco servicios fotográficos de manera esporádica cuando cuento con disponibilidad de tiempo. Es obligatorio contactarme antes para consultar fechas, horarios y viabilidad antes de contratar cualquier servicio."
+    "availability_badge": "Disponibilidad de acuerdo a contacto previo",
+    "availability_note": "No se realizan reservas directas ni agendamientos automáticos. Todo encargo o cobertura requiere contacto previo para confirmar fecha, horario y locación según disponibilidad."
   },
   "services": [
     {
       "id": 1,
       "slug": "danza-escenario",
-      "title": "Danza, Teatro y Eventos en Vivo",
-      "subtitle": "Cobertura escénica con luz controlada",
+      "title": "Cobertura de presentaciones escénicas",
+      "subtitle": "Danza, teatro y escenario",
       "description": "Registro expresivo de galas, presentaciones folclóricas, ballet y espectáculos en vivo, respetando la atmósfera y el color de la iluminación escénica.",
-      "deliverables": "Galería digital curada en alta resolución y versión optimizada WebP · Edición de color y contraste",
-      "prior_contact_note": "Requiere contacto previo obligatorio para confirmar fecha, lugar y autorización del recinto."
+      "deliverables": "Galería digital curada en alta resolución · Edición de color y contraste",
+      "prior_contact_note": "Disponibilidad de acuerdo a contacto previo para confirmar fecha, lugar y horarios."
     },
     {
       "id": 2,
       "slug": "retratos-exterior",
-      "title": "Sesiones y Retratos en Exterior",
-      "subtitle": "Luz natural y ritmo pausado",
-      "description": "Sesiones individuales, de pareja o proyectos creativos en locaciones al aire libre, con dirección cercana y estética editorial natural.",
+      "title": "Retratos en exterior con luz natural",
+      "subtitle": "Sesiones al aire libre",
+      "description": "Sesiones individuales, de pareja o proyectos creativos en locaciones exteriores de Calbuco, Valdivia y alrededores, con dirección cercana y luz natural.",
       "deliverables": "Selección editada en formato digital · Entrega privada en línea",
-      "prior_contact_note": "Sujeto a disponibilidad esporádica. Ninguna fecha queda reservada sin confirmación directa previa."
+      "prior_contact_note": "Disponibilidad de acuerdo a contacto previo. Ninguna fecha queda reservada sin confirmación directa."
     },
     {
       "id": 3,
       "slug": "naturaleza-documental",
-      "title": "Naturaleza, Fauna y Macro",
-      "subtitle": "Observación silenciosa y detalle",
-      "description": "Fotografía documental de flora, fauna y proyectos editoriales o educativos vinculados a entorno natural, biodiversidad y conservación.",
-      "deliverables": "Licencia de uso editorial o digital según proyecto · Archivos optimizados y alta calidad",
-      "prior_contact_note": "Cotización y viabilidad se evalúan únicamente tras conversación previa por formulario o Instagram."
+      "title": "Naturaleza, fauna y macro con luz natural",
+      "subtitle": "Entorno austral y detalle",
+      "description": "Fotografía documental de flora, fauna silvestre y acercamiento macro para proyectos editoriales, educativos o de conservación.",
+      "deliverables": "Licencia de uso editorial o digital según proyecto · Archivos en alta calidad",
+      "prior_contact_note": "Disponibilidad de acuerdo a contacto previo para evaluar locación y alcance."
+    },
+    {
+      "id": 4,
+      "slug": "otros-proyectos",
+      "title": "Otros servicios específicos",
+      "subtitle": "Proyectos a medida",
+      "description": "Para otros servicios específicos consulte directamente y hablemos sobre su proyecto. Evaluamos ideas personalizadas según fecha, locación y formato de entrega.",
+      "deliverables": "Propuesta personalizada según objetivos del proyecto",
+      "prior_contact_note": "Disponibilidad de acuerdo a contacto previo por formulario o Instagram."
     }
   ],
   "photos": [

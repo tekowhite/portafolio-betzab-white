@@ -5,6 +5,3 @@
 
 /assets/photos/*
   Cache-Control: public, max-age=2592000, immutable
-
-/admin.html
-  X-Robots-Tag: noindex, nofollow
