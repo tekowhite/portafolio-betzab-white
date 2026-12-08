@@ -1,0 +1,14 @@
+{
+  "$schema": "https://unpkg.com/wrangler@latest/config-schema.json",
+  "name": "portafolio-bechi",
+  "compatibility_date": "2026-01-15",
+  "pages_build_output_dir": "./public",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "bechi-portfolio-db",
+      "database_id": "ca41a889-e8ef-4c8c-9ddd-c79c4394dd1a",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

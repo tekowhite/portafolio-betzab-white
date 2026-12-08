@@ -1,0 +1,190 @@
+{
+  "settings": {
+    "brand_name": "Bechi Fotografía",
+    "tagline": "Fotografía de naturaleza, escena y momentos con luz propia",
+    "bio": "Capturo instantes reales entre la fauna silvestre, el detalle macro y la expresión viva sobre el escenario. Trabajo proyectos fotográficos de forma esporádica según mi disponibilidad semanal.",
+    "location": "Calbuco y Valdivia · Región de Los Lagos",
+    "instagram_handle": "photografy.bw",
+    "instagram_url": "https://www.instagram.com/photografy.bw/",
+    "contact_email": "",
+    "whatsapp_number": "",
+    "availability_status": "esporadica",
+    "availability_badge": "Agenda esporádica · Consulta previa obligatoria",
+    "availability_note": "Ofrezco servicios fotográficos de manera esporádica cuando cuento con disponibilidad de tiempo. Es obligatorio contactarme antes para consultar fechas, horarios y viabilidad antes de contratar cualquier servicio."
+  },
+  "services": [
+    {
+      "id": 1,
+      "slug": "danza-escenario",
+      "title": "Danza, Teatro y Eventos en Vivo",
+      "subtitle": "Cobertura escénica con luz controlada",
+      "description": "Registro expresivo de galas, presentaciones folclóricas, ballet y espectáculos en vivo, respetando la atmósfera y el color de la iluminación escénica.",
+      "deliverables": "Galería digital curada en alta resolución y versión optimizada WebP · Edición de color y contraste",
+      "prior_contact_note": "Requiere contacto previo obligatorio para confirmar fecha, lugar y autorización del recinto."
+    },
+    {
+      "id": 2,
+      "slug": "retratos-exterior",
+      "title": "Sesiones y Retratos en Exterior",
+      "subtitle": "Luz natural y ritmo pausado",
+      "description": "Sesiones individuales, de pareja o proyectos creativos en locaciones al aire libre, con dirección cercana y estética editorial natural.",
+      "deliverables": "Selección editada en formato digital · Entrega privada en línea",
+      "prior_contact_note": "Sujeto a disponibilidad esporádica. Ninguna fecha queda reservada sin confirmación directa previa."
+    },
+    {
+      "id": 3,
+      "slug": "naturaleza-documental",
+      "title": "Naturaleza, Fauna y Macro",
+      "subtitle": "Observación silenciosa y detalle",
+      "description": "Fotografía documental de flora, fauna y proyectos editoriales o educativos vinculados a entorno natural, biodiversidad y conservación.",
+      "deliverables": "Licencia de uso editorial o digital según proyecto · Archivos optimizados y alta calidad",
+      "prior_contact_note": "Cotización y viabilidad se evalúan únicamente tras conversación previa por formulario o Instagram."
+    }
+  ],
+  "photos": [
+    {
+      "id": 1,
+      "slug": "martin-pescador",
+      "title": "Martín pescador en rama",
+      "category": "Aves y Fauna",
+      "caption": "Observación de Martín pescador grande posado entre líquenes bajo luz natural de ribera.",
+      "thumb_path": "/assets/photos/thumb/martin-pescador.webp",
+      "full_path": "/assets/photos/full/martin-pescador.webp",
+      "width": 1800,
+      "height": 1200,
+      "featured": 1
+    },
+    {
+      "id": 2,
+      "slug": "bailarina-luz-esmeralda",
+      "title": "Luz esmeralda en escena",
+      "category": "Danza y Escenario",
+      "caption": "Instante coreográfico capturado entre haces de luz verde durante presentación teatral.",
+      "thumb_path": "/assets/photos/thumb/bailarina-luz-esmeralda.webp",
+      "full_path": "/assets/photos/full/bailarina-luz-esmeralda.webp",
+      "width": 1199,
+      "height": 1800,
+      "featured": 1
+    },
+    {
+      "id": 3,
+      "slug": "rayador-en-vuelo",
+      "title": "Rayador en vuelo",
+      "category": "Aves y Fauna",
+      "caption": "Barrido limpio de rayador americano planeando sobre fondo boscoso desenfocado.",
+      "thumb_path": "/assets/photos/thumb/rayador-en-vuelo.webp",
+      "full_path": "/assets/photos/full/rayador-en-vuelo.webp",
+      "width": 1800,
+      "height": 1200,
+      "featured": 1
+    },
+    {
+      "id": 4,
+      "slug": "macro-escarabajo-corteza",
+      "title": "Texturas sobre corteza",
+      "category": "Macro",
+      "caption": "Acercamiento macro que revela contrastes blanco y negro sobre corteza con musgo.",
+      "thumb_path": "/assets/photos/thumb/macro-escarabajo-corteza.webp",
+      "full_path": "/assets/photos/full/macro-escarabajo-corteza.webp",
+      "width": 1200,
+      "height": 1800,
+      "featured": 0
+    },
+    {
+      "id": 5,
+      "slug": "gala-folclorica-escenario",
+      "title": "Gala folclórica 2025",
+      "category": "Danza y Escenario",
+      "caption": "Movimiento de faldas y color tradicional sobre tablas en gala artística.",
+      "thumb_path": "/assets/photos/thumb/gala-folclorica-escenario.webp",
+      "full_path": "/assets/photos/full/gala-folclorica-escenario.webp",
+      "width": 1800,
+      "height": 1200,
+      "featured": 0
+    },
+    {
+      "id": 6,
+      "slug": "choroy-bajo-la-lluvia",
+      "title": "Choroy bajo la lluvia",
+      "category": "Aves y Fauna",
+      "caption": "Choroy silvestre alimentándose entre ramas húmedas durante jornada lluviosa.",
+      "thumb_path": "/assets/photos/thumb/choroy-bajo-la-lluvia.webp",
+      "full_path": "/assets/photos/full/choroy-bajo-la-lluvia.webp",
+      "width": 1200,
+      "height": 1800,
+      "featured": 0
+    },
+    {
+      "id": 7,
+      "slug": "duo-ballet-teatro",
+      "title": "Dúo de ballet",
+      "category": "Danza y Escenario",
+      "caption": "Composición limpia bajo focos cenitales sobre escenario oscuro.",
+      "thumb_path": "/assets/photos/thumb/duo-ballet-teatro.webp",
+      "full_path": "/assets/photos/full/duo-ballet-teatro.webp",
+      "width": 1800,
+      "height": 1200,
+      "featured": 0
+    },
+    {
+      "id": 8,
+      "slug": "cachudito-en-rama",
+      "title": "Cachudito curioso",
+      "category": "Aves y Fauna",
+      "caption": "Pequeño ave nativa posada en rama fina con bokeh luminoso de follaje.",
+      "thumb_path": "/assets/photos/thumb/cachudito-en-rama.webp",
+      "full_path": "/assets/photos/full/cachudito-en-rama.webp",
+      "width": 1800,
+      "height": 1200,
+      "featured": 0
+    },
+    {
+      "id": 9,
+      "slug": "macro-arana-hoja",
+      "title": "Vida mínima en hoja",
+      "category": "Macro",
+      "caption": "Juego de luz translúcida y profundidad de campo mínima sobre brote verde.",
+      "thumb_path": "/assets/photos/thumb/macro-arana-hoja.webp",
+      "full_path": "/assets/photos/full/macro-arana-hoja.webp",
+      "width": 1200,
+      "height": 1800,
+      "featured": 0
+    },
+    {
+      "id": 10,
+      "slug": "baile-en-escenario",
+      "title": "Dúo en escena cálida",
+      "category": "Danza y Escenario",
+      "caption": "Expresión y cercanía en montaje coreográfico con iluminación cálida.",
+      "thumb_path": "/assets/photos/thumb/baile-en-escenario.webp",
+      "full_path": "/assets/photos/full/baile-en-escenario.webp",
+      "width": 1199,
+      "height": 1800,
+      "featured": 0
+    },
+    {
+      "id": 11,
+      "slug": "choroy-entre-hojas",
+      "title": "Choroy entre el follaje",
+      "category": "Aves y Fauna",
+      "caption": "Retrato lateral entre hojas nativas con tono sereno de bosque.",
+      "thumb_path": "/assets/photos/thumb/choroy-entre-hojas.webp",
+      "full_path": "/assets/photos/full/choroy-entre-hojas.webp",
+      "width": 1800,
+      "height": 1200,
+      "featured": 0
+    },
+    {
+      "id": 12,
+      "slug": "macro-chinche-verde",
+      "title": "Chinche metálico",
+      "category": "Macro",
+      "caption": "Detalle iridiscente en macrofotografía sobre hoja con fondo suavizado.",
+      "thumb_path": "/assets/photos/thumb/macro-chinche-verde.webp",
+      "full_path": "/assets/photos/full/macro-chinche-verde.webp",
+      "width": 1800,
+      "height": 1200,
+      "featured": 0
+    }
+  ]
+}

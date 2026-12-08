@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bechi Fotografía · Portafolio y Consultas</title>
+    <meta
+      name="description"
+      content="Portafolio profesional de fotografía de naturaleza, fauna, macro y artes escénicas. Servicios sujetos a disponibilidad esporádica con consulta previa obligatoria."
+    />
+    <meta property="og:title" content="Bechi Fotografía · Portafolio" />
+    <meta
+      property="og:description"
+      content="Muestras de fotografía de fauna, macro y escenarios. Consulta disponibilidad obligatoriamente antes de contratar."
+    />
+    <meta property="og:image" content="/assets/photos/thumb/martin-pescador.webp" />
+    <link rel="icon" type="image/webp" href="/assets/photos/thumb/martin-pescador.webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="top-notice" role="status">
+      <div class="container top-notice__inner">
+        <span id="topStatusDot" class="status-dot" aria-hidden="true"></span>
+        <span id="topStatusText">Agenda esporádica · Consulta previa obligatoria antes de contratar</span>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="#inicio">
+          <span class="brand__name" id="brandName">Bechi</span>
+          <span class="brand__tag">Fotografía</span>
+        </a>
+
+        <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
+          <a href="#portafolio">Portafolio</a>
+          <a href="#servicios">Servicios</a>
+          <a href="#disponibilidad">Disponibilidad</a>
+          <a href="#contacto">Contacto</a>
+        </nav>
+
+        <div class="header-actions">
+          <a
+            id="headerIgBtn"
+            class="btn btn--outline btn--sm"
+            href="https://www.instagram.com/photografy.bw/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+              <circle cx="12" cy="12" r="4"></circle>
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+            </svg>
+            <span>Instagram</span>
+          </a>
+          <button
+            class="nav-toggle"
+            id="navToggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mainNav"
+          >
+            Menú
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="inicio">
+      <section class="hero">
+        <div class="container hero__grid">
+          <div>
+            <div class="eyebrow">
+              <span>Portafolio Fotográfico</span>
+              <span>·</span>
+              <span id="heroLocation">Calbuco y Valdivia · Región de Los Lagos</span>
+            </div>
+            <h1 class="hero__title">
+              Luz natural, <em>escena viva</em> y detalle en cada encuadre.
+            </h1>
+            <p class="hero__bio" id="heroBio">
+              Capturo instantes reales entre la fauna silvestre, el detalle macro y la expresión viva sobre el escenario. Trabajo proyectos fotográficos de forma esporádica según mi disponibilidad semanal.
+            </p>
+
+            <div class="mandatory-callout">
+              <p class="mandatory-callout__title">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M12 8v4"></path>
+                  <circle cx="12" cy="16" r="0.8" fill="currentColor"></circle>
+                </svg>
+                <span>Contacto previo obligatorio</span>
+              </p>
+              <p id="heroAvailabilityNote">
+                Realizo servicios fotográficos de manera esporádica cuando tengo disponibilidad de tiempo. Es obligatorio escribir antes para confirmar fecha y viabilidad antes de contratar.
+              </p>
+            </div>
+
+            <div class="hero__ctas">
+              <a class="btn btn--primary" href="#contacto">Consultar disponibilidad</a>
+              <a class="btn btn--outline" href="#portafolio">Ver muestras</a>
+              <a
+                id="heroIgBtn"
+                class="btn btn--accent"
+                href="https://www.instagram.com/photografy.bw/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Ir a Instagram
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-frames" id="heroFrames">
+            <figure class="art-frame art-frame--offset" data-photo-slug="martin-pescador">
+              <img
+                src="/assets/photos/thumb/martin-pescador.webp"
+                alt="Martín pescador posado en rama con líquenes"
+                width="800"
+                height="533"
+                fetchpriority="high"
+              />
+              <figcaption class="art-frame__cap">
+                <strong>Martín pescador</strong>
+                <span>Fauna</span>
+              </figcaption>
+            </figure>
+
+            <figure class="art-frame" data-photo-slug="bailarina-luz-esmeralda">
+              <img
+                src="/assets/photos/thumb/bailarina-luz-esmeralda.webp"
+                alt="Bailarina iluminada con luz esmeralda en escenario"
+                width="533"
+                height="800"
+                fetchpriority="high"
+              />
+              <figcaption class="art-frame__cap">
+                <strong>Luz esmeralda</strong>
+                <span>Escenario</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="portafolio">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Muestras seleccionadas</div>
+              <h2 class="section-head__title">Portafolio en WebP</h2>
+              <p class="section-head__desc">
+                Selección curada de trabajos en fauna silvestre, fotografía macro y cobertura de danza sobre escenario. Haz clic en cualquier fotografía para verla en detalle.
+              </p>
+            </div>
+
+            <div class="filter-bar" id="filterBar" role="tablist" aria-label="Filtrar fotografías por categoría">
+              <button class="filter-pill is-active" type="button" data-category="Todas">Todas</button>
+            </div>
+          </div>
+
+          <div class="gallery-masonry" id="galleryGrid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="section section--alt" id="servicios">
+        <div class="container">
+          <div class="section-head" id="disponibilidad">
+            <div>
+              <div class="eyebrow">Cómo trabajo</div>
+              <h2 class="section-head__title">Servicios y agenda esporádica</h2>
+              <p class="section-head__desc">
+                Cada proyecto se coordina de manera personalizada y depende de mi disponibilidad de tiempo libre. No existen reservas automáticas ni pagos previos sin conversación.
+              </p>
+            </div>
+          </div>
+
+          <div class="process-strip">
+            <article class="process-step">
+              <div class="process-step__num">01</div>
+              <h3>Contacto previo obligatorio</h3>
+              <p>Antes de contratar cualquier servicio, envíame un mensaje por el formulario o por Instagram indicando fecha tentativa, lugar e idea.</p>
+            </article>
+            <article class="process-step">
+              <div class="process-step__num">02</div>
+              <h3>Revisión de disponibilidad</h3>
+              <p>Trabajo en fotografía de forma esporádica cuando tengo tiempo disponible. Revisaré mi agenda y te responderé si puedo cubrir tu fecha.</p>
+            </article>
+            <article class="process-step">
+              <div class="process-step__num">03</div>
+              <h3>Acuerdo y confirmación</h3>
+              <p>Solo tras confirmar disponibilidad definimos horario, alcance de entrega en formato digital y valor final del servicio.</p>
+            </article>
+          </div>
+
+          <div class="services-grid" id="servicesGrid"></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="ig-banner">
+            <div>
+              <div class="ig-banner__eyebrow">Conexión directa</div>
+              <h2 class="ig-banner__title">Seguimos en Instagram</h2>
+              <p class="ig-banner__desc">
+                Publico nuevas capturas, salidas de naturaleza y coberturas recientes en <strong id="igBannerHandle">@photografy.bw</strong>. También puedes escribirme por mensaje directo para consultar disponibilidad rápidamente.
+              </p>
+            </div>
+            <div>
+              <a
+                id="igBannerBtn"
+                class="btn btn--ivory"
+                href="https://www.instagram.com/photografy.bw/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+                </svg>
+                <span>Abrir Instagram</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--alt" id="contacto">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Consulta obligatoria</div>
+              <h2 class="section-head__title">Conversemos antes de contratar</h2>
+              <p class="section-head__desc">
+                Completa este formulario para consultar fechas o escríbeme directamente por Instagram. Tu solicitud queda registrada para revisión personal de disponibilidad.
+              </p>
+            </div>
+          </div>
+
+          <div class="contact-grid">
+            <aside class="availability-card">
+              <div class="availability-pill" id="availabilityPill">
+                <span class="status-dot" id="cardStatusDot" aria-hidden="true"></span>
+                <span id="cardStatusBadge">Agenda esporádica · Consulta previa obligatoria</span>
+              </div>
+              <h3>Disponibilidad sujeta a tiempo libre</h3>
+              <p id="cardAvailabilityNote">
+                Ofrezco servicios fotográficos de manera esporádica cuando cuento con disponibilidad de tiempo. Es obligatorio contactarme antes para consultar fechas, horarios y viabilidad antes de contratar cualquier servicio.
+              </p>
+
+              <div class="direct-links" id="directLinks">
+                <a
+                  id="contactIgCard"
+                  class="direct-link"
+                  href="https://www.instagram.com/photografy.bw/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <div class="direct-link__meta">
+                    <span class="direct-link__label">Instagram (redirección directa)</span>
+                    <span class="direct-link__val" id="contactIgHandle">@photografy.bw</span>
+                  </div>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </aside>
+
+            <div class="contact-form-card">
+              <form class="form-grid" id="contactForm" novalidate>
+                <div class="hp-field" aria-hidden="true">
+                  <label for="website">Sitio web</label>
+                  <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+                </div>
+
+                <div class="field">
+                  <label for="clientName">Tu nombre *</label>
+                  <input
+                    id="clientName"
+                    name="client_name"
+                    type="text"
+                    required
+                    maxlength="120"
+                    placeholder="Ej. Camila Rojas"
+                  />
+                </div>
+
+                <div class="field">
+                  <label for="preferredChannel">¿Por dónde prefieres respuesta? *</label>
+                  <select id="preferredChannel" name="preferred_channel" required>
+                    <option value="instagram">Instagram (DM)</option>
+                    <option value="email">Correo electrónico</option>
+                    <option value="whatsapp">WhatsApp / Teléfono</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="clientContact">Tu usuario de IG, correo o teléfono *</label>
+                  <input
+                    id="clientContact"
+                    name="client_contact"
+                    type="text"
+                    required
+                    maxlength="160"
+                    placeholder="Ej. @camila.r o correo@ejemplo.com"
+                  />
+                </div>
+
+                <div class="field">
+                  <label for="serviceType">Servicio de interés *</label>
+                  <select id="serviceType" name="service_type" required>
+                    <option value="Danza, Teatro y Eventos en Vivo">Danza, Teatro y Eventos en Vivo</option>
+                    <option value="Sesiones y Retratos en Exterior">Sesiones y Retratos en Exterior</option>
+                    <option value="Naturaleza, Fauna y Macro">Naturaleza, Fauna y Macro</option>
+                    <option value="Otro proyecto fotográfico">Otro proyecto fotográfico</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="tentativeDate">Fecha o mes tentativo</label>
+                  <input
+                    id="tentativeDate"
+                    name="tentative_date"
+                    type="text"
+                    maxlength="80"
+                    placeholder="Ej. Sábado 18 de abril o fines de semana"
+                  />
+                </div>
+
+                <div class="field">
+                  <label for="locationCity">Ciudad / Comuna</label>
+                  <input
+                    id="locationCity"
+                    name="location_city"
+                    type="text"
+                    maxlength="120"
+                    placeholder="Ej. Calbuco / Valdivia"
+                  />
+                </div>
+
+                <div class="field field--full">
+                  <label for="message">Cuéntame qué necesitas *</label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    rows="4"
+                    required
+                    maxlength="2000"
+                    placeholder="Horario aproximado, duración, tipo de evento o sesión y cualquier detalle importante..."
+                  ></textarea>
+                </div>
+
+                <label class="checkbox-rule">
+                  <input id="ackPriorContact" name="acknowledged_prior_contact" type="checkbox" required />
+                  <span>
+                    <strong>Entiendo la condición de contacto previo obligatorio:</strong> la disponibilidad es esporádica y este formulario es solo una consulta. Ningún servicio queda contratado ni reservado hasta recibir confirmación directa.
+                  </span>
+                </label>
+
+                <div class="form-actions">
+                  <button class="btn btn--primary" id="submitBtn" type="submit">
+                    Enviar consulta de disponibilidad
+                  </button>
+                  <a
+                    id="formIgFallback"
+                    class="btn btn--outline btn--sm"
+                    href="https://www.instagram.com/photografy.bw/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Escribir directo por Instagram
+                  </a>
+                </div>
+
+                <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <span id="footerCopy">© 2026 Bechi Fotografía · Imágenes optimizadas en WebP · Alojado en Cloudflare</span>
+        <div class="site-footer__links">
+          <a href="#portafolio">Portafolio</a>
+          <a href="#contacto">Consultar disponibilidad</a>
+          <a
+            id="footerIgLink"
+            href="https://www.instagram.com/photografy.bw/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Instagram
+          </a>
+          <a href="/admin.html">Administración</a>
+        </div>
+      </div>
+    </footer>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+      <button class="lightbox__close" id="lbClose" type="button" aria-label="Cerrar visor">×</button>
+      <div class="lightbox__dialog">
+        <div class="lightbox__stage">
+          <button class="lightbox__nav lightbox__nav--prev" id="lbPrev" type="button" aria-label="Foto anterior">‹</button>
+          <img class="lightbox__img" id="lbImg" src="" alt="" />
+          <button class="lightbox__nav lightbox__nav--next" id="lbNext" type="button" aria-label="Foto siguiente">›</button>
+        </div>
+        <div class="lightbox__bar">
+          <div>
+            <h3 class="lightbox__title" id="lbTitle"></h3>
+            <p class="lightbox__caption" id="lbCaption"></p>
+          </div>
+          <a class="btn btn--ivory btn--sm" id="lbConsultBtn" href="#contacto">Consultar trabajo similar</a>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

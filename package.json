@@ -1,0 +1,17 @@
+{
+  "name": "portafolio-bechi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portafolio fotográfico profesional para Bechi, alojado en Cloudflare Pages con base de datos D1 e imágenes WebP.",
+  "scripts": {
+    "dev": "wrangler pages dev ./public --d1=DB",
+    "deploy": "wrangler pages deploy ./public",
+    "db:create": "wrangler d1 create bechi-portfolio-db",
+    "db:migrate:local": "wrangler d1 migrations apply bechi-portfolio-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply bechi-portfolio-db --remote",
+    "secret:admin": "wrangler pages secret put ADMIN_TOKEN"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
