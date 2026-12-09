@@ -9,11 +9,10 @@ function formatTentativeDate(raw) {
   return `${m[3]}/${m[2]}/${m[1]} · ${m[4]} hrs`;
 }
 
-async function forwardInquiryByEmail(env, request, inquiry) {
+async function sendViaResend(env, inquiry) {
+  if (!env.RESEND_API_KEY) return false;
   const toEmail = cleanText(env.NOTIFY_EMAIL, 160) || DEFAULT_NOTIFY_EMAIL;
-  const origin = request.headers.get('Origin') || new URL(request.url).origin;
   const subject = `Nueva consulta fotográfica (${inquiry.serviceType}) — ${inquiry.clientName}`;
-
   const textBody = [
     `Nueva consulta recibida desde el portafolio de Bett Fotografía (#${inquiry.id ?? 'web'})`,
     '',
@@ -29,60 +28,27 @@ async function forwardInquiryByEmail(env, request, inquiry) {
     'Nota: El cliente confirmó que entiende que la disponibilidad es de acuerdo a contacto previo.',
   ].join('\n');
 
-  // Opción 1: Resend API si el proyecto tiene RESEND_API_KEY configurada
-  if (env.RESEND_API_KEY) {
-    try {
-      const res = await fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${env.RESEND_API_KEY}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          from: env.RESEND_FROM || 'Bett Fotografía <onboarding@resend.dev>',
-          to: [toEmail],
-          reply_to: inquiry.clientContact,
-          subject,
-          text: textBody,
-        }),
-      });
-      if (res.ok) return { forwarded: true, provider: 'resend' };
-      console.error('Resend forward failed:', res.status, await res.text());
-    } catch (err) {
-      console.error('Resend forward error:', err);
-    }
-  }
-
-  // Opción 2: FormSubmit (sin dominio propio ni API key; requiere 1 activación inicial en Gmail)
   try {
-    const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(toEmail)}`, {
+    const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: {
+        Authorization: `Bearer ${env.RESEND_API_KEY}`,
         'Content-Type': 'application/json',
-        Accept: 'application/json',
-        Origin: origin,
-        Referer: `${origin}/`,
       },
       body: JSON.stringify({
-        _subject: subject,
-        _replyto: inquiry.clientContact,
-        _template: 'table',
-        _captcha: 'false',
-        Nombre: inquiry.clientName,
-        'Correo del cliente': inquiry.clientContact,
-        Servicio: inquiry.serviceType,
-        'Ciudad / Locación': inquiry.locationCity || 'No especificada',
-        'Fecha y hora aproximada': inquiry.tentativeDate || 'Por definir',
-        Mensaje: inquiry.message,
+        from: env.RESEND_FROM || 'Bett Fotografía <onboarding@resend.dev>',
+        to: [toEmail],
+        reply_to: inquiry.clientContact,
+        subject,
+        text: textBody,
       }),
     });
-    if (res.ok) return { forwarded: true, provider: 'formsubmit' };
-    console.error('FormSubmit forward failed:', res.status, await res.text());
+    if (res.ok) return true;
+    console.error('Resend forward failed:', res.status, await res.text());
   } catch (err) {
-    console.error('FormSubmit forward error:', err);
+    console.error('Resend forward error:', err);
   }
-
-  return { forwarded: false, provider: 'none' };
+  return false;
 }
 
 export async function onRequestPost(context) {
@@ -151,7 +117,7 @@ export async function onRequestPost(context) {
 
     const inquiryId = result.meta?.last_row_id ?? null;
 
-    const emailResult = await forwardInquiryByEmail(context.env, context.request, {
+    const sentByServer = await sendViaResend(context.env, {
       id: inquiryId,
       clientName,
       clientContact,
@@ -165,7 +131,9 @@ export async function onRequestPost(context) {
       {
         ok: true,
         id: inquiryId,
-        email_forwarded: emailResult.forwarded,
+        email_forwarded: sentByServer,
+        needs_client_relay: !sentByServer,
+        formatted_date: tentativeDate,
         message:
           'Consulta enviada correctamente. Recuerda que esta solicitud no reserva fecha automáticamente; Bett revisará su disponibilidad y te responderá a tu correo pronto.',
       },

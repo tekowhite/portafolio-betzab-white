@@ -369,6 +369,37 @@ function setupLocationMaps() {
   selectCity('Valdivia');
 }
 
+const FORMSUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/betzabewhite0@gmail.com';
+
+async function relayEmailFromBrowser(payload, formattedDate, inquiryId) {
+  try {
+    const res = await fetch(FORMSUBMIT_ENDPOINT, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({
+        _subject: `Nueva consulta fotográfica (${payload.service_type}) — ${payload.client_name}`,
+        _replyto: payload.client_contact,
+        _template: 'table',
+        _captcha: 'false',
+        'Consulta N°': inquiryId ?? 'web',
+        Nombre: payload.client_name,
+        'Correo del cliente': payload.client_contact,
+        Servicio: payload.service_type,
+        'Ciudad / Locación': payload.location_city || 'No especificada',
+        'Fecha y hora aproximada': formattedDate || payload.tentative_date || 'Por definir',
+        Mensaje: payload.message,
+      }),
+    });
+    const result = await res.json().catch(() => ({}));
+    return result.success === true || result.success === 'true';
+  } catch {
+    return false;
+  }
+}
+
 function setupContactForm() {
   const form = el('contactForm');
   const feedback = el('formFeedback');
@@ -417,6 +448,10 @@ function setupContactForm() {
 
       if (!res.ok || !data.ok) {
         throw new Error(data.error || 'No se pudo enviar la consulta.');
+      }
+
+      if (data.needs_client_relay) {
+        await relayEmailFromBrowser(payload, data.formatted_date, data.id);
       }
 
       const igUrl = normalizeIgUrl(state.settings);
