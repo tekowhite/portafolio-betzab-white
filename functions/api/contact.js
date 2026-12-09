@@ -15,7 +15,7 @@ async function forwardInquiryByEmail(env, request, inquiry) {
   const subject = `Nueva consulta fotográfica (${inquiry.serviceType}) — ${inquiry.clientName}`;
 
   const textBody = [
-    `Nueva consulta recibida desde el portafolio de Bechi Fotografía (#${inquiry.id ?? 'web'})`,
+    `Nueva consulta recibida desde el portafolio de Bett Fotografía (#${inquiry.id ?? 'web'})`,
     '',
     `Nombre: ${inquiry.clientName}`,
     `Correo del cliente: ${inquiry.clientContact}`,
@@ -39,7 +39,7 @@ async function forwardInquiryByEmail(env, request, inquiry) {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          from: env.RESEND_FROM || 'Portafolio Bechi <onboarding@resend.dev>',
+          from: env.RESEND_FROM || 'Bett Fotografía <onboarding@resend.dev>',
           to: [toEmail],
           reply_to: inquiry.clientContact,
           subject,
@@ -167,7 +167,7 @@ export async function onRequestPost(context) {
         id: inquiryId,
         email_forwarded: emailResult.forwarded,
         message:
-          'Consulta enviada correctamente. Recuerda que esta solicitud no reserva fecha automáticamente; Bechi revisará su disponibilidad y te responderá a tu correo pronto.',
+          'Consulta enviada correctamente. Recuerda que esta solicitud no reserva fecha automáticamente; Bett revisará su disponibilidad y te responderá a tu correo pronto.',
       },
       201
     );

@@ -1,7 +1,7 @@
 -- Datos iniciales del portafolio de Bechi (todas las imágenes en formato .webp)
 
 INSERT OR IGNORE INTO site_settings (key, value) VALUES
-  ('brand_name', 'Bechi Fotografía'),
+  ('brand_name', 'Bett Fotografía'),
   ('tagline', 'Fotografía de naturaleza, escena y momentos con luz propia'),
   ('bio', 'Capturo instantes reales entre la fauna silvestre, el detalle macro y la expresión viva sobre el escenario. Trabajo proyectos fotográficos de forma esporádica según mi disponibilidad semanal.'),
   ('location', 'Calbuco y Valdivia · Región de Los Lagos'),

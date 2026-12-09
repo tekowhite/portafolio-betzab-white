@@ -37,7 +37,7 @@ function isNightPhoto(photo) {
 
 function applySettings(settings) {
   state.settings = settings;
-  const brand = settings.brand_name || 'Bechi Fotografía';
+  const brand = settings.brand_name || 'Bett Fotografía';
   const handle = (settings.instagram_handle || 'photografy.bw').replace(/^@+/, '');
   const igUrl = normalizeIgUrl(settings);
   const status = settings.availability_status || 'esporadica';
@@ -106,7 +106,7 @@ function applySettings(settings) {
       waLink.dataset.dynamicLink = 'whatsapp';
       waLink.target = '_blank';
       waLink.rel = 'noopener noreferrer';
-      waLink.href = `https://wa.me/${digits}?text=${encodeURIComponent('Hola Bechi, vi tu portafolio y quería consultar tu disponibilidad antes de contratar un servicio.')}`;
+      waLink.href = `https://wa.me/${digits}?text=${encodeURIComponent('Hola Bett, vi tu portafolio y quería consultar tu disponibilidad antes de contratar un servicio.')}`;
       waLink.innerHTML = `
         <div class="direct-link__meta">
           <span class="direct-link__label">WhatsApp</span>
@@ -295,7 +295,7 @@ function setupLightboxEvents() {
   el('lbConsultBtn').addEventListener('click', () => {
     const photo = state.lightboxList[state.lightboxIndex];
     if (photo) {
-      el('message').value = `Hola Bechi, me gustó la fotografía "${photo.title}" (${photo.category}) y quisiera consultar tu disponibilidad para un trabajo similar.`;
+      el('message').value = `Hola Bett, me gustó la fotografía "${photo.title}" (${photo.category}) y quisiera consultar tu disponibilidad para un trabajo similar.`;
     }
     closeLightbox();
   });
