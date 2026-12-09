@@ -379,23 +379,15 @@
                 </div>
 
                 <div class="field">
-                  <label for="preferredChannel">Medio de respuesta preferido *</label>
-                  <select id="preferredChannel" name="preferred_channel" required>
-                    <option value="instagram">Instagram (DM)</option>
-                    <option value="email">Correo electrónico</option>
-                    <option value="whatsapp">WhatsApp / Teléfono</option>
-                  </select>
-                </div>
-
-                <div class="field">
-                  <label for="clientContact">Usuario IG / Correo / Teléfono *</label>
+                  <label for="clientContact">Correo electrónico *</label>
                   <input
                     id="clientContact"
                     name="client_contact"
-                    type="text"
+                    type="email"
                     required
                     maxlength="160"
-                    placeholder="@usuario o correo@ejemplo.cl"
+                    autocomplete="email"
+                    placeholder="tu.correo@ejemplo.cl"
                   />
                 </div>
 
@@ -405,22 +397,20 @@
                     <option value="Cobertura de presentaciones escénicas">Cobertura de presentaciones escénicas</option>
                     <option value="Retratos en exterior con luz natural">Retratos en exterior con luz natural</option>
                     <option value="Naturaleza, fauna y macro con luz natural">Naturaleza, fauna y macro con luz natural</option>
-                    <option value="Otros servicios específicos (hablemos sobre tu proyecto)">Otros servicios específicos (hablemos sobre tu proyecto)</option>
+                    <option value="Otros servicios específicos">Otros servicios específicos</option>
                   </select>
                 </div>
 
                 <div class="field">
-                  <label for="tentativeDate">Fecha tentativa</label>
+                  <label for="tentativeDate">Fecha y hora aproximada</label>
                   <input
                     id="tentativeDate"
                     name="tentative_date"
-                    type="text"
-                    maxlength="80"
-                    placeholder="Ej. Sábado 18 de abril o fines de semana"
+                    type="datetime-local"
                   />
                 </div>
 
-                <div class="field">
+                <div class="field field--full">
                   <label for="locationCity">Ciudad / Locación</label>
                   <input
                     id="locationCity"
@@ -462,7 +452,7 @@
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Escribir por Instagram ↗
+                    Consultas específicas por Instagram ↗
                   </a>
                 </div>
 

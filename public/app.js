@@ -382,7 +382,7 @@ function setupContactForm() {
     const payload = {
       website: form.website.value.trim(),
       client_name: form.client_name.value.trim(),
-      preferred_channel: form.preferred_channel.value,
+      preferred_channel: 'email',
       client_contact: form.client_contact.value.trim(),
       service_type: form.service_type.value,
       tentative_date: form.tentative_date.value.trim(),
@@ -390,6 +390,12 @@ function setupContactForm() {
       message: form.message.value.trim(),
       acknowledged_prior_contact: form.acknowledged_prior_contact.checked,
     };
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.client_contact)) {
+      feedback.className = 'form-feedback form-feedback--err is-visible';
+      feedback.textContent = 'Por favor ingresa un correo electrónico válido para poder responderte.';
+      return;
+    }
 
     if (!payload.acknowledged_prior_contact) {
       feedback.className = 'form-feedback form-feedback--err is-visible';
