@@ -264,15 +264,70 @@
       </section>
 
       <!-- FORMULARIO DE CONSULTA PREVIA -->
-      <section class="section section--surface" id="contacto">
+      <section class="section section--contact" id="contacto" data-selected-city="Valdivia">
+        <div class="contact-map-bg contact-map-bg--valdivia" aria-hidden="true"></div>
+        <div class="contact-map-bg contact-map-bg--calbuco" aria-hidden="true"></div>
+        <div class="contact-map-wash" aria-hidden="true"></div>
+
         <div class="container">
           <div class="section-head">
             <div>
               <div class="eyebrow">Contacto Previo</div>
               <h2 class="section-head__title">Solicitar disponibilidad</h2>
               <p class="section-head__desc">
-                Completa los datos para evaluar tu proyecto y coordinar fecha en Calbuco, Valdivia o alrededores.
+                Elige tu ciudad de referencia en el mapa (Valdivia o Calbuco) y completa los datos para coordinar fecha y locación.
               </p>
+            </div>
+          </div>
+
+          <div class="location-selector" role="radiogroup" aria-label="Elegir ciudad de referencia">
+            <div class="location-selector__label">
+              <span>Referencia geográfica · Haz clic en un mapa</span>
+              <span id="selectedCityReadout">Ubicación seleccionada: Valdivia</span>
+            </div>
+
+            <div class="location-maps-stack">
+              <button
+                type="button"
+                class="location-map-card is-active"
+                id="mapBtnValdivia"
+                data-city="Valdivia"
+                aria-pressed="true"
+              >
+                <img
+                  src="/assets/maps/valdivia.webp"
+                  alt="Mapa de Valdivia, Chile"
+                  width="1024"
+                  height="426"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div class="location-map-card__bar">
+                  <span class="location-map-card__region">Región de Los Ríos · 39°49′S</span>
+                  <span class="location-map-card__status" id="mapStatusValdivia">✓ Valdivia seleccionada</span>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                class="location-map-card"
+                id="mapBtnCalbuco"
+                data-city="Calbuco"
+                aria-pressed="false"
+              >
+                <img
+                  src="/assets/maps/calbuco.webp"
+                  alt="Mapa de Calbuco, Chile"
+                  width="1024"
+                  height="426"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div class="location-map-card__bar">
+                  <span class="location-map-card__region">Región de Los Lagos · 41°47′S</span>
+                  <span class="location-map-card__status" id="mapStatusCalbuco">Elegir Calbuco</span>
+                </div>
+              </button>
             </div>
           </div>
 
@@ -372,7 +427,8 @@
                     name="location_city"
                     type="text"
                     maxlength="120"
-                    placeholder="Ej. Calbuco / Valdivia"
+                    value="Valdivia"
+                    placeholder="Ej. Valdivia — Isla Teja o Calbuco — Costanera"
                   />
                 </div>
 

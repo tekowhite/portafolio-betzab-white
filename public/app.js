@@ -327,6 +327,48 @@ function setupMobileNav() {
   });
 }
 
+function setupLocationMaps() {
+  const section = el('contacto');
+  const btnValdivia = el('mapBtnValdivia');
+  const btnCalbuco = el('mapBtnCalbuco');
+  const statusValdivia = el('mapStatusValdivia');
+  const statusCalbuco = el('mapStatusCalbuco');
+  const readout = el('selectedCityReadout');
+  const cityInput = el('locationCity');
+
+  if (!section || !btnValdivia || !btnCalbuco) return;
+
+  function selectCity(city) {
+    const isValdivia = city === 'Valdivia';
+    section.dataset.selectedCity = city;
+
+    btnValdivia.classList.toggle('is-active', isValdivia);
+    btnCalbuco.classList.toggle('is-active', !isValdivia);
+    btnValdivia.setAttribute('aria-pressed', String(isValdivia));
+    btnCalbuco.setAttribute('aria-pressed', String(!isValdivia));
+
+    if (statusValdivia) {
+      statusValdivia.textContent = isValdivia ? '✓ Valdivia seleccionada' : 'Elegir Valdivia';
+    }
+    if (statusCalbuco) {
+      statusCalbuco.textContent = !isValdivia ? '✓ Calbuco seleccionado' : 'Elegir Calbuco';
+    }
+    if (readout) {
+      readout.textContent = `Ubicación seleccionada: ${city}`;
+    }
+    if (cityInput) {
+      cityInput.value = city;
+      cityInput.placeholder = isValdivia
+        ? 'Ej. Valdivia — Isla Teja, costanera o teatro'
+        : 'Ej. Calbuco — Costanera, isla o recinto';
+    }
+  }
+
+  btnValdivia.addEventListener('click', () => selectCity('Valdivia'));
+  btnCalbuco.addEventListener('click', () => selectCity('Calbuco'));
+  selectCity('Valdivia');
+}
+
 function setupContactForm() {
   const form = el('contactForm');
   const feedback = el('formFeedback');
@@ -404,6 +446,7 @@ async function init() {
   setupMobileNav();
   setupHeroFrames();
   setupLightboxEvents();
+  setupLocationMaps();
   setupContactForm();
 
   let data = null;

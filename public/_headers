@@ -5,3 +5,6 @@
 
 /assets/photos/*
   Cache-Control: public, max-age=2592000, immutable
+
+/assets/maps/*
+  Cache-Control: public, max-age=2592000, immutable
